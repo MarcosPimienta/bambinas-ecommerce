@@ -9,7 +9,7 @@ const VALUES = [
 
 const STEPS = [
   { title: "Elige tu caja", text: "Caja de 4, 6 u 8 torticas, en kraft o verde oliva." },
-  { title: "Escoge tus sabores", text: "Combina libremente los siete sabores, o pide la caja surtida." },
+  { title: "Escoge tus sabores", text: "Combina libremente los nueve sabores, o pide la caja surtida." },
   { title: "Recibe o recoge", text: "Domicilio en tu ciudad o recogida en nuestro punto. Pago en línea." },
 ];
 
@@ -22,7 +22,7 @@ export default function Home() {
         <div>
           <h1 className="script">Alegría en cada bocado.</h1>
           <p className="hero__lead">
-            Torticas artesanales horneadas a mano en siete sabores, empacadas en cajas de 4, 6 u 8 para compartir o regalar.
+            Torticas artesanales horneadas a mano en nueve sabores, empacadas en cajas de 4, 6 u 8 para compartir o regalar.
           </p>
           <div className="hero__actions">
             <a className="btn btn--fill" href="#arma">Arma tu caja</a>
@@ -64,7 +64,7 @@ export default function Home() {
       <section id="arma" className="arma">
         <div className="wrap head">
           <h2 className="script">Arma tu caja</h2>
-          <p>Elige el tamaño, el color y los sabores. Cada tortica cae en su lugar; gira la caja para verla por todos lados.</p>
+          <p>Elige el tamaño, el color y los sabores. Mira cómo cae cada tortica en su lugar y cierra la caja cuando esté lista.</p>
         </div>
         <BoxBuilder />
       </section>

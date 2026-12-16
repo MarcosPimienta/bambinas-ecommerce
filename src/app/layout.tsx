@@ -19,7 +19,7 @@ const sans = Montserrat({
 export const metadata: Metadata = {
   title: "Bambinas · Panadería y repostería artesanal",
   description:
-    "Torticas artesanales en siete sabores, en cajas de 4, 6 u 8. Arma tu caja en 3D y pídela en línea.",
+    "Torticas artesanales en nueve sabores, en cajas de 4, 6 u 8. Arma tu caja en 3D y pídela en línea.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

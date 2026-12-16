@@ -3,9 +3,10 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BOX_COLORS, BOX_SIZES, FLAVORS, FLAVOR_BY_ID, boxColor, boxLayout, formatPrice } from "@/lib/catalog";
 import { useBuilder } from "@/store/builder";
+import { OvenFire } from "./OvenFire";
 import { useCart } from "@/store/cart";
 
 const BoxScene = dynamic(() => import("./BoxScene"), {
@@ -16,6 +17,7 @@ const BoxScene = dynamic(() => import("./BoxScene"), {
 export function BoxBuilder() {
   const { size, color, slots, closed, focused, setSize, setColor, add, removeOne, fillMixed, clear, setClosed, reset } =
     useBuilder();
+  const workshop = useRef<HTMLDivElement>(null);
   const addBox = useCart((s) => s.addBox);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -38,9 +40,12 @@ export function BoxBuilder() {
 
   return (
     <div className="builder">
-      <div className="stage" role="img" aria-label={`Vista 3D de tu caja x${size} ${boxColor(color).name} con ${used} torticas`}>
-        <BoxScene />
-        <div className="stage__hint">Arrastra para girar · toca una tortica para quitarla</div>
+      <div className="stage" role="group" aria-label={`Vista 3D de tu caja x${size} ${boxColor(color).name} con ${used} torticas`}>
+        <div ref={workshop} className="stage__workshop" aria-hidden="true"><OvenFire /></div>
+        <BoxScene workshop={workshop} />
+        <div className="stage__hint">
+          Arrastra para girar{used > 0 && !closed && " · Toca una tortica para quitarla"}
+        </div>
       </div>
 
       <aside className="panel">

@@ -56,10 +56,16 @@ export const useBuilder = create<BuilderState>((set, get) => ({
     set({ slots });
   },
   fillMixed: () =>
-    set((s) => ({
-      slots: s.slots.map((slot, i) => slot ?? FLAVORS[i % FLAVORS.length].id),
-      closed: false,
-    })),
+    set((s) => {
+      // Sample unused flavors so even the last catalog entry can appear in a smaller box.
+      const available = FLAVORS.filter((f) => !s.slots.includes(f.id));
+      const slots = s.slots.map((slot) => {
+        if (slot) return slot;
+        const index = Math.floor(Math.random() * available.length);
+        return available.splice(index, 1)[0].id;
+      });
+      return { slots, closed: false };
+    }),
   clear: () => set((s) => ({ slots: empty(s.size) })),
   setClosed: (closed) => set({ closed }),
   reset: () => set((s) => ({ slots: empty(s.size), closed: false, focused: null })),

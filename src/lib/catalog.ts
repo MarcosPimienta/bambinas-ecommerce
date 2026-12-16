@@ -5,9 +5,9 @@ export type FlavorId =
   | "platano"
   | "choclo"
   | "limon"
-  | "naranja";
-
-export type ToppingStyle = "dots" | "drizzle" | "banana" | "zest";
+  | "naranja"
+  | "red-velvet"
+  | "vainilla";
 
 export interface Flavor {
   id: FlavorId;
@@ -17,14 +17,6 @@ export interface Flavor {
   chip: string;
   description: string;
   image: string;
-  /** 3D look of the tortica. */
-  sponge: string;
-  glaze?: string;
-  topping: ToppingStyle;
-  toppingColors: string[];
-  toppingCount: number;
-  toppingSize?: number;
-  salt?: boolean;
 }
 
 export const FLAVORS: Flavor[] = [
@@ -35,12 +27,6 @@ export const FLAVORS: Flavor[] = [
     chip: "#A0C08F",
     description: "Notas herbales, textura crujiente, perfil elegante.",
     image: "/img/sabor-01-pistacho.jpg",
-    sponge: "#C9B46A",
-    glaze: "#A9C27A",
-    topping: "dots",
-    toppingColors: ["#7E9A45", "#5F7A33"],
-    toppingCount: 22,
-    toppingSize: 0.035,
   },
   {
     id: "avellana",
@@ -49,12 +35,6 @@ export const FLAVORS: Flavor[] = [
     chip: "#6B492E",
     description: "Perfil profundo y tostado, notas dominantes de cacao.",
     image: "/img/sabor-02-avellana.jpg",
-    sponge: "#5A3A27",
-    glaze: "#3E2618",
-    topping: "dots",
-    toppingColors: ["#C99B6B", "#A87A4E"],
-    toppingCount: 7,
-    toppingSize: 0.06,
   },
   {
     id: "caramelo",
@@ -63,12 +43,6 @@ export const FLAVORS: Flavor[] = [
     chip: "#CF8934",
     description: "Dulzor complejo, contraste salino brillante.",
     image: "/img/sabor-03-caramelo.jpg",
-    sponge: "#E0B26E",
-    glaze: "#C47A2C",
-    topping: "drizzle",
-    toppingColors: ["#8A5424"],
-    toppingCount: 5,
-    salt: true,
   },
   {
     id: "platano",
@@ -77,10 +51,6 @@ export const FLAVORS: Flavor[] = [
     chip: "#E3B23C",
     description: "Dulzor tropical profundo, textura densa y húmeda.",
     image: "/img/sabor-04-platano.jpg",
-    sponge: "#D7AA5A",
-    topping: "banana",
-    toppingColors: ["#F2E0A0", "#9C5F26"],
-    toppingCount: 3,
   },
   {
     id: "choclo",
@@ -89,11 +59,6 @@ export const FLAVORS: Flavor[] = [
     chip: "#EED076",
     description: "Perfil rústico, textura granulada, tradición de hogar.",
     image: "/img/sabor-05-choclo.jpg",
-    sponge: "#E5C362",
-    topping: "dots",
-    toppingColors: ["#F3D97F", "#C9A040"],
-    toppingCount: 46,
-    toppingSize: 0.028,
   },
   {
     id: "limon",
@@ -102,11 +67,6 @@ export const FLAVORS: Flavor[] = [
     chip: "#A6CA46",
     description: "Acidez brillante, frescura, coronado con glaseado.",
     image: "/img/sabor-06-limon.jpg",
-    sponge: "#EBDDA6",
-    glaze: "#F8F3DC",
-    topping: "zest",
-    toppingColors: ["#B9CF4A", "#E3D16A"],
-    toppingCount: 9,
   },
   {
     id: "naranja",
@@ -115,10 +75,22 @@ export const FLAVORS: Flavor[] = [
     chip: "#C68042",
     description: "Cítrico dulce suave, perfil aromático por ralladura.",
     image: "/img/sabor-07-naranja.jpg",
-    sponge: "#E3A14F",
-    topping: "zest",
-    toppingColors: ["#D2641C", "#B8551A"],
-    toppingCount: 12,
+  },
+  {
+    id: "red-velvet",
+    code: "08",
+    name: "Red Velvet",
+    chip: "#992F3D",
+    description: "Bizcocho rojo con notas de cacao, crema de queso y migas de Red Velvet.",
+    image: "/img/sabor-08-red-velvet.jpg",
+  },
+  {
+    id: "vainilla",
+    code: "09",
+    name: "Vainilla",
+    chip: "#F2D5A0",
+    description: "Miga esponjosa, aroma suave de vainilla y una corteza dorada.",
+    image: "/img/sabor-09-vainilla.jpg",
   },
 ];
 
