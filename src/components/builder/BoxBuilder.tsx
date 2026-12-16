@@ -1,0 +1,165 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { BOX_COLORS, BOX_SIZES, FLAVORS, FLAVOR_BY_ID, boxColor, boxLayout, formatPrice } from "@/lib/catalog";
+import { useBuilder } from "@/store/builder";
+import { OvenFire } from "./OvenFire";
+import { useCart } from "@/store/cart";
+
+const BoxScene = dynamic(() => import("./BoxScene"), {
+  ssr: false,
+  loading: () => <div className="stage__msg">Cargando la caja en 3D…</div>,
+});
+
+export function BoxBuilder() {
+  const { size, color, slots, closed, focused, setSize, setColor, add, removeOne, fillMixed, clear, setClosed, reset } =
+    useBuilder();
+  const workshop = useRef<HTMLDivElement>(null);
+  const addBox = useCart((s) => s.addBox);
+  const [toast, setToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 4000);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  const used = slots.filter(Boolean).length;
+  const full = used === size;
+  const counts = FLAVORS.map((f) => ({ f, n: slots.filter((s) => s === f.id).length })).filter((x) => x.n > 0);
+  const note = focused ? FLAVOR_BY_ID[focused] : null;
+
+  const addToCart = () => {
+    addBox({ size, color, flavors: slots.filter((s) => s !== null) });
+    reset();
+    setToast(`Caja x${size} agregada al carrito.`);
+  };
+
+  return (
+    <div className="builder">
+      <div className="stage" role="group" aria-label={`Vista 3D de tu caja x${size} ${boxColor(color).name} con ${used} torticas`}>
+        <div ref={workshop} className="stage__workshop" aria-hidden="true"><OvenFire /></div>
+        <BoxScene workshop={workshop} />
+        <div className="stage__hint">
+          Arrastra para girar{used > 0 && !closed && " · Toca una tortica para quitarla"}
+        </div>
+      </div>
+
+      <aside className="panel">
+        <div>
+          <h3>Tamaño</h3>
+          <div className="row">
+            {BOX_SIZES.map((b) => (
+              <button key={b.size} className="pill" aria-pressed={size === b.size} onClick={() => setSize(b.size)}>
+                Caja x{b.size}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3>Color de la caja</h3>
+          <div className="row">
+            {BOX_COLORS.map((c) => (
+              <button key={c.id} className="pill" aria-pressed={color === c.id} onClick={() => setColor(c.id)}>
+                <span className="sw" style={{ background: c.hex, marginRight: 8, verticalAlign: -4 }} />
+                {c.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3>Sabores</h3>
+          <div className="flavors">
+            {FLAVORS.map((f) => {
+              const n = slots.filter((s) => s === f.id).length;
+              return (
+                <button key={f.id} className="fl" disabled={full} onClick={() => add(f.id)} aria-label={`Agregar ${f.name}`}>
+                  <span className="sw" style={{ background: f.chip }} />
+                  {f.name}
+                  {n > 0 && <span className="fl__n">{n}</span>}
+                </button>
+              );
+            })}
+          </div>
+          <div className="slots" aria-hidden="true">
+            {slots.map((s, i) => (
+              <i key={i} style={s ? { background: FLAVOR_BY_ID[s].chip } : undefined} />
+            ))}
+          </div>
+          <p className="count">
+            {full ? `¡Caja completa! ${used} de ${size} torticas` : `${used} de ${size} torticas · faltan ${size - used}`}
+          </p>
+          <div
+            key={note?.id ?? "none"}
+            className={`fnote${note ? " fnote--pop" : ""}`}
+            style={note ? ({ "--c": note.chip } as React.CSSProperties) : undefined}
+            aria-live="polite"
+          >
+            {note ? (
+              <>
+                <Image src={note.image} alt="" width={84} height={79} />
+                <div>
+                  <h4>{note.name}</h4>
+                  <p>{note.description}</p>
+                </div>
+              </>
+            ) : (
+              <p className="note">Toca un sabor para conocerlo y agregarlo a tu caja.</p>
+            )}
+          </div>
+        </div>
+
+        <div className="tools">
+          <button className="ghost" onClick={fillMixed}>Caja surtida</button>
+          <button className="ghost" onClick={clear}>Vaciar</button>
+          <button className="ghost" onClick={() => setClosed(!closed)}>{closed ? "Abrir caja" : "Cerrar caja"}</button>
+        </div>
+
+        <div>
+          <h3>Tu caja</h3>
+          <ul className="list">
+            <li>
+              <span>Caja x{size} · {boxColor(color).name}</span>
+              <span>{formatPrice(boxLayout(size).price)}</span>
+            </li>
+            {counts.length === 0 && (
+              <li>
+                <span className="note">Aún sin sabores</span>
+              </li>
+            )}
+            {counts.map(({ f, n }) => (
+              <li key={f.id}>
+                <span>
+                  <span className="sw" style={{ background: f.chip }} />
+                  {f.name}
+                </span>
+                <span className="qty">
+                  <button className="qb" onClick={() => removeOne(f.id)} aria-label={`Quitar una tortica de ${f.name}`}>−</button>
+                  <b>{n}</b>
+                  <button className="qb" onClick={() => add(f.id)} disabled={full} aria-label={`Agregar una tortica de ${f.name}`}>+</button>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <button className="btn btn--fill" disabled={!full} onClick={addToCart}>
+          Agregar al carrito
+        </button>
+        <p className="note">Precios por definir. El pago se conectará más adelante.</p>
+      </aside>
+
+      {toast && (
+        <div className="toast" role="status">
+          {toast}
+          <Link href="/carrito">Ver carrito</Link>
+        </div>
+      )}
+    </div>
+  );
+}
