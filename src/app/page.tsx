@@ -2,95 +2,70 @@ import Image from "next/image";
 import { asset } from "@/lib/asset";
 import { BoxBuilder } from "@/components/builder/BoxBuilder";
 
-const VALUES = [
-  { name: "Artesanalidad", text: "El cuidado de las manos que hornean; lo imperfecto como símbolo de autenticidad." },
-  { name: "Calidez", text: "La sensación de hogar, de recuerdos de la infancia y de compartir en la mesa." },
-  { name: "Alegría", text: "El pequeño bocado de felicidad que interrumpe la rutina." },
-];
-
 const STEPS = [
-  { title: "Elige tu caja", text: "Caja de 4, 6 u 8 torticas, en kraft o verde oliva." },
-  { title: "Escoge tus sabores", text: "Combina libremente los nueve sabores, o pide la caja surtida." },
-  { title: "Recibe o recoge", text: "Domicilio en tu ciudad o recogida en nuestro punto. Pago en línea." },
+  ["Elige la caja", "Hay espacio para 4, 6 u 8 torticas. Escoge el empaque kraft o verde oliva."],
+  ["Combina los sabores", "Repite tus favoritos o elige «Caja surtida» para llenar los espacios libres."],
+  ["Elige la entrega", "Agrega la caja al carrito y elige entre recibirla a domicilio o recogerla en tienda."],
 ];
-
-const PERKS = ["Hecho a mano", "Empaque listo para regalar", "Domicilio o recogida"];
 
 export default function Home() {
   return (
-    <main>
-      <header id="inicio" className="wrap hero">
-        <div>
-          <h1 className="script">Alegría en cada bocado.</h1>
+    <main id="inicio">
+      <header className="hero">
+        <div className="hero__copy">
+          <p className="eyebrow">
+            <Image src={asset("/img/espiga-oscuro.svg")} alt="" width={9} height={34} />
+            Repostería artesanal
+          </p>
+          <h1>Alegría en <span className="script">cada bocado</span></h1>
           <p className="hero__lead">
-            Torticas artesanales horneadas a mano en nueve sabores, empacadas en cajas de 4, 6 u 8 para compartir o regalar.
+            Elige entre nueve sabores y arma tu caja de 4, 6 u 8 torticas para compartir o regalar.
           </p>
           <div className="hero__actions">
-            <a className="btn btn--fill" href="#arma">Arma tu caja</a>
-            <a className="btn" href="#como-pedir">Cómo pedir</a>
+            <a className="btn btn--fill" href="#arma">Arma tu caja
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
+            </a>
+            <a className="text-link" href="#como-pedir">Cómo pedir</a>
           </div>
-          <div className="perks">
-            {PERKS.map((p) => (
-              <span key={p}>
-                <Image src={asset("/img/espiga-oscuro.svg")} alt="" width={6} height={22} />
-                {p}
-              </span>
-            ))}
-          </div>
+          <Image className="branch" src={asset("/img/rama-kraft.svg")} alt="" width={240} height={236} />
         </div>
-        <div>
-          <Image
-            className="hero__img"
-            src={asset("/img/hero.jpg")}
-            width={1400}
-            height={1278}
-            priority
-            sizes="(max-width: 900px) 100vw, 600px"
-            alt="Caja Bambinas abierta con torticas de varios sabores y la tarjeta Sabores de Alegría"
-          />
+        <div className="hero__photo">
+          <Image src={asset("/img/hero.jpg")} fill priority sizes="(max-width: 760px) 100vw, 53vw"
+            alt="Caja verde Bambinas abierta con torticas surtidas y una tarjeta de sabores" />
         </div>
       </header>
 
-      <section id="nosotros" className="values">
-        <div className="wrap values__grid">
-          {VALUES.map((v) => (
-            <article key={v.name}>
-              <h2 className="script">{v.name}</h2>
-              <p>{v.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <div className="perks">
+        <span>Hecho a mano</span><span>Listo para regalar</span><span>Domicilio o recogida</span>
+      </div>
 
       <section id="arma" className="arma">
         <div className="wrap head">
-          <h2 className="script">Arma tu caja</h2>
-          <p>Elige el tamaño, el color y los sabores. Mira cómo cae cada tortica en su lugar y cierra la caja cuando esté lista.</p>
+          <h2>Arma tu caja</h2>
+          <p>Elige la caja y toca cada sabor para agregarlo. Puedes repetir tus favoritos.</p>
         </div>
         <BoxBuilder />
       </section>
 
       <section id="como-pedir" className="block wrap">
-        <div className="head">
-          <h2 className="script">Cómo pedir</h2>
-        </div>
-        <div className="steps">
-          {STEPS.map((s, i) => (
-            <div key={s.title}>
-              <b>{i + 1}</b>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
+        <div className="head"><h2>Cómo pedir</h2></div>
+        <ol className="steps">
+          {STEPS.map(([title, text], i) => (
+            <li key={title}>
+              <b aria-hidden="true">0{i + 1}</b>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
+        <p className="demo-note">Tienda en prueba. Los precios están por definir y los pedidos se simulan sin cobro.</p>
       </section>
 
-      <section className="band">
+      <section id="nosotros" className="band">
         <div className="wrap">
-          <p className="script">Dulces momentos, mayor alegría ♡</p>
-          <p>
-            Bambinas no solo vende repostería; entrega momentos empaquetados. Transformamos lo cotidiano en un instante de disfrute genuino, cálido y hogareño.
-          </p>
+          <h2 className="script">Dulces momentos, mayor alegría</h2>
+          <p>En Bambinas horneamos las torticas a mano. Nos gusta la idea de abrir una caja en la mesa, partir una tortica por la mitad y probar la que eligió alguien más.</p>
+          <a className="text-link" href="#arma">Arma tu caja</a>
         </div>
       </section>
     </main>

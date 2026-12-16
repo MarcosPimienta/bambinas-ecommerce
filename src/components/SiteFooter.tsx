@@ -17,10 +17,9 @@ export function SiteFooter() {
             <Link href="/carrito">Carrito</Link>
           </div>
           <div className="footer__col">
-            <h2>Contacto</h2>
-            <span>WhatsApp: por definir</span>
-            <span>Instagram: por definir</span>
-            <span>Correo: por definir</span>
+            <h2>Bambinas</h2>
+            <Link href="/#nosotros">Nosotros</Link>
+            <Link href="/">Inicio</Link>
           </div>
         </div>
         <small>© 2026 Bambinas · Pequeños bocados de felicidad</small>

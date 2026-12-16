@@ -13,7 +13,30 @@ const TARGET = new THREE.Vector3(0, 1.34, 0);
 const VIEW = new THREE.Vector3(1.03, 3.18, 5.5).normalize();
 
 const MAX_ZOOM = 3;
+const SHOW_WORKTOP = false;
 type WorkshopProps = { workshop: RefObject<HTMLDivElement | null> };
+
+// Crop both layers around the stage center. Moving the camera itself would
+// shift the box relative to the table in the photograph.
+function frameZoom(
+  cam: THREE.PerspectiveCamera,
+  scale: number,
+  size: { width: number; height: number },
+  layer: HTMLDivElement | null,
+) {
+  const { width, height } = size;
+  const halfHeight = cam.position.distanceTo(TARGET) * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+  const drop = 0.86 * Math.min(1, scale - 1) * Math.hypot(VIEW.x, VIEW.z);
+  const offsetY = (drop / (2 * halfHeight)) * height * scale;
+  cam.zoom = scale;
+  cam.setViewOffset(width, height, 0, offsetY, width, height);
+
+  if (layer) {
+    const x = (1 - scale) * width / 2;
+    const y = (1 - scale) * height / 2 - offsetY;
+    layer.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+  }
+}
 
 /** Keep the viewing direction fixed and shift the centre from the lid to the cakes. */
 function CameraFit({ zoom, workshop }: WorkshopProps & { zoom: number }) {
@@ -25,9 +48,9 @@ function CameraFit({ zoom, workshop }: WorkshopProps & { zoom: number }) {
     const distance = Math.max(3.05 / horizontal + 0.85, 3.16 / vertical);
     cam.position.copy(TARGET).addScaledVector(VIEW, distance);
     cam.lookAt(TARGET);
-    cam.position.setY(cam.position.y - 0.86 * Math.min(1, cam.zoom - 1));
+    frameZoom(cam, cam.zoom, size, workshop.current);
     invalidate();
-  }, [camera, size.width, size.height, invalidate]);
+  }, [camera, size, invalidate, workshop]);
   useEffect(() => invalidate(), [zoom, invalidate]);
   useFrame(({ camera }, delta) => {
     const cam = camera as THREE.PerspectiveCamera;
@@ -35,11 +58,7 @@ function CameraFit({ zoom, workshop }: WorkshopProps & { zoom: number }) {
     const next = THREE.MathUtils.damp(cam.zoom, zoom, 16, Math.min(delta, 0.05));
     const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const value = instant || Math.abs(zoom - next) < 0.002 ? zoom : next;
-    cam.position.y += 0.86 * (Math.min(2, cam.zoom) - Math.min(2, value));
-    cam.zoom = value;
-    // The distant oven grows more slowly than the box, on the same animation frame.
-    workshop.current?.style.setProperty("--workshop-scale", String(1 + (value - 1) * 0.22));
-    cam.updateProjectionMatrix();
+    frameZoom(cam, value, size, workshop.current);
     invalidate();
   });
   return null;
@@ -204,7 +223,7 @@ export default function BoxScene({ workshop }: WorkshopProps) {
       >
         <Lights />
         <Suspense fallback={null}>
-          <Worktop />
+          {SHOW_WORKTOP && <Worktop />}
           <Turntable magnify={magnify} />
         </Suspense>
         <CameraFit zoom={zoom} workshop={workshop} />

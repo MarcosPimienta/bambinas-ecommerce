@@ -73,27 +73,32 @@ export function BoxBuilder() {
         </div>
 
         <div>
-          <h3>Sabores</h3>
-          <div className="flavors">
-            {FLAVORS.map((f) => {
-              const n = slots.filter((s) => s === f.id).length;
-              return (
-                <button key={f.id} className="fl" disabled={full} onClick={() => add(f.id)} aria-label={`Agregar ${f.name}`}>
-                  <span className="sw" style={{ background: f.chip }} />
-                  {f.name}
-                  {n > 0 && <span className="fl__n">{n}</span>}
-                </button>
-              );
-            })}
+          <div className="flavor-heading">
+            <h3>Sabores</h3>
+            <button className="ghost" onClick={fillMixed} disabled={full}>Caja surtida</button>
           </div>
           <div className="slots" aria-hidden="true">
             {slots.map((s, i) => (
               <i key={i} style={s ? { background: FLAVOR_BY_ID[s].chip } : undefined} />
             ))}
           </div>
-          <p className="count">
+          <p className="count" role="status">
             {full ? `¡Caja completa! ${used} de ${size} torticas` : `${used} de ${size} torticas · faltan ${size - used}`}
           </p>
+
+          <div className="flavors">
+            {FLAVORS.map((f) => {
+              const n = slots.filter((s) => s === f.id).length;
+              return (
+                <button key={f.id} className="fl" disabled={full} onClick={() => add(f.id)} data-selected={n > 0} aria-label={`Agregar ${f.name}`} aria-describedby={`info-${f.id}`}>
+                  <Image src={f.image} width={64} height={60} alt="" />
+                  {f.name}
+                  <span hidden id={`info-${f.id}`}>{n} en la caja. {f.description}</span>
+                  {n > 0 && <span className="fl__n">{n}</span>}
+                </button>
+              );
+            })}
+          </div>
           <div
             key={note?.id ?? "none"}
             className={`fnote${note ? " fnote--pop" : ""}`}
@@ -115,8 +120,8 @@ export function BoxBuilder() {
         </div>
 
         <div className="tools">
-          <button className="ghost" onClick={fillMixed}>Caja surtida</button>
-          <button className="ghost" onClick={clear}>Vaciar</button>
+
+          <button className="ghost" disabled={!used} onClick={clear}>Vaciar</button>
           <button className="ghost" onClick={() => setClosed(!closed)}>{closed ? "Abrir caja" : "Cerrar caja"}</button>
         </div>
 
@@ -151,7 +156,7 @@ export function BoxBuilder() {
         <button className="btn btn--fill" disabled={!full} onClick={addToCart}>
           Agregar al carrito
         </button>
-        <p className="note">Precios por definir. El pago se conectará más adelante.</p>
+        <p className="note">Tienda en prueba. Los pedidos se simulan sin cobro.</p>
       </aside>
 
       {toast && (
