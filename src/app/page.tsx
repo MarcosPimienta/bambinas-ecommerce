@@ -1,3 +1,4 @@
+import { HeroGallery } from "@/components/HeroGallery";
 import Image from "next/image";
 import { asset } from "@/lib/asset";
 import { BoxBuilder } from "@/components/builder/BoxBuilder";
@@ -29,10 +30,7 @@ export default function Home() {
           </div>
           <Image className="branch" src={asset("/img/rama-kraft.svg")} alt="" width={240} height={236} />
         </div>
-        <div className="hero__photo">
-          <Image src={asset("/img/hero.jpg")} fill priority sizes="(max-width: 760px) 100vw, 53vw"
-            alt="Caja verde Bambinas abierta con torticas surtidas y una tarjeta de sabores" />
-        </div>
+        <HeroGallery />
       </header>
 
       <div className="perks">
