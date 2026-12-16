@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import { BoxBuilder } from "@/components/builder/BoxBuilder";
 
 const VALUES = [
@@ -31,7 +32,7 @@ export default function Home() {
           <div className="perks">
             {PERKS.map((p) => (
               <span key={p}>
-                <Image src="/img/espiga-oscuro.svg" alt="" width={6} height={22} />
+                <Image src={asset("/img/espiga-oscuro.svg")} alt="" width={6} height={22} />
                 {p}
               </span>
             ))}
@@ -40,7 +41,7 @@ export default function Home() {
         <div>
           <Image
             className="hero__img"
-            src="/img/hero.jpg"
+            src={asset("/img/hero.jpg")}
             width={1400}
             height={1278}
             priority

@@ -99,7 +99,7 @@ button { cursor: pointer; }
 @media (min-width: 960px) { .stage { position: sticky; top: 69px; align-self: flex-start; } }
 .stage__workshop {
   position: absolute; inset: 0 auto auto 0; width: clamp(100%, 142cqh, 135%); height: 112%;
-  background: url("/img/obrador.webp") center / 100% 100% no-repeat;
+  background: url("../../public/img/obrador.webp") center / 100% 100% no-repeat;
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {

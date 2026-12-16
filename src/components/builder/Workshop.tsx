@@ -2,9 +2,10 @@
 
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
+import { asset } from "@/lib/asset";
 
 export function Worktop() {
-  const wood = useTexture("/img/roble.webp", (map) => {
+  const wood = useTexture(asset("/img/roble.webp"), (map) => {
     map.colorSpace = THREE.SRGBColorSpace;
   });
   return (

@@ -1,3 +1,4 @@
+import { asset } from "./asset";
 export type FlavorId =
   | "pistacho"
   | "avellana"
@@ -26,7 +27,7 @@ export const FLAVORS: Flavor[] = [
     name: "Pistacho",
     chip: "#A0C08F",
     description: "Notas herbales, textura crujiente, perfil elegante.",
-    image: "/img/sabor-01-pistacho.jpg",
+    image: asset("/img/sabor-01-pistacho.jpg"),
   },
   {
     id: "avellana",
@@ -34,7 +35,7 @@ export const FLAVORS: Flavor[] = [
     name: "Avellana",
     chip: "#6B492E",
     description: "Perfil profundo y tostado, notas dominantes de cacao.",
-    image: "/img/sabor-02-avellana.jpg",
+    image: asset("/img/sabor-02-avellana.jpg"),
   },
   {
     id: "caramelo",
@@ -42,7 +43,7 @@ export const FLAVORS: Flavor[] = [
     name: "Caramelo Salado",
     chip: "#CF8934",
     description: "Dulzor complejo, contraste salino brillante.",
-    image: "/img/sabor-03-caramelo.jpg",
+    image: asset("/img/sabor-03-caramelo.jpg"),
   },
   {
     id: "platano",
@@ -50,7 +51,7 @@ export const FLAVORS: Flavor[] = [
     name: "Plátano Maduro",
     chip: "#E3B23C",
     description: "Dulzor tropical profundo, textura densa y húmeda.",
-    image: "/img/sabor-04-platano.jpg",
+    image: asset("/img/sabor-04-platano.jpg"),
   },
   {
     id: "choclo",
@@ -58,7 +59,7 @@ export const FLAVORS: Flavor[] = [
     name: "Choclo",
     chip: "#EED076",
     description: "Perfil rústico, textura granulada, tradición de hogar.",
-    image: "/img/sabor-05-choclo.jpg",
+    image: asset("/img/sabor-05-choclo.jpg"),
   },
   {
     id: "limon",
@@ -66,7 +67,7 @@ export const FLAVORS: Flavor[] = [
     name: "Limón",
     chip: "#A6CA46",
     description: "Acidez brillante, frescura, coronado con glaseado.",
-    image: "/img/sabor-06-limon.jpg",
+    image: asset("/img/sabor-06-limon.jpg"),
   },
   {
     id: "naranja",
@@ -74,7 +75,7 @@ export const FLAVORS: Flavor[] = [
     name: "Naranja",
     chip: "#C68042",
     description: "Cítrico dulce suave, perfil aromático por ralladura.",
-    image: "/img/sabor-07-naranja.jpg",
+    image: asset("/img/sabor-07-naranja.jpg"),
   },
   {
     id: "red-velvet",
@@ -82,7 +83,7 @@ export const FLAVORS: Flavor[] = [
     name: "Red Velvet",
     chip: "#992F3D",
     description: "Bizcocho rojo con notas de cacao, crema de queso y migas de Red Velvet.",
-    image: "/img/sabor-08-red-velvet.jpg",
+    image: asset("/img/sabor-08-red-velvet.jpg"),
   },
   {
     id: "vainilla",
@@ -90,7 +91,7 @@ export const FLAVORS: Flavor[] = [
     name: "Vainilla",
     chip: "#F2D5A0",
     description: "Miga esponjosa, aroma suave de vainilla y una corteza dorada.",
-    image: "/img/sabor-09-vainilla.jpg",
+    image: asset("/img/sabor-09-vainilla.jpg"),
   },
 ];
 
