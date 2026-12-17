@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { boxColor, boxLayout, formatPrice } from "@/lib/catalog";
+import { stickerColor, boxLayout, formatPrice } from "@/lib/catalog";
 import { cartCount, useCart } from "@/store/cart";
 import { useCartHydrated } from "@/store/useCartHydrated";
 import { BoxThumb, describeFlavors } from "./BoxThumb";
@@ -28,7 +28,7 @@ export function CartView() {
           <div key={it.id} className="cart-item">
             <BoxThumb size={it.size} color={it.color} flavors={it.flavors} />
             <div className="cart-item__info">
-              <h2>Caja x{it.size} · {boxColor(it.color).name}</h2>
+              <h2>Caja kraft x{it.size} · Sticker {stickerColor(it.color).name}</h2>
               <p>{describeFlavors(it.flavors)}</p>
               <button className="link-btn" onClick={() => remove(it.id)}>Quitar del carrito</button>
             </div>

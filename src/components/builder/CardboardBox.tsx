@@ -3,6 +3,9 @@
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { useTexture } from "@react-three/drei";
+import { asset } from "@/lib/asset";
+import { STICKERS, stickerColor } from "@/lib/catalog";
 import { useBuilder } from "@/store/builder";
 import { MODEL_SCALE, useModel } from "./models";
 
@@ -10,7 +13,15 @@ export function CardboardBox() {
   const size = useBuilder((s) => s.size);
   const color = useBuilder((s) => s.color);
   const closed = useBuilder((s) => s.closed);
-  const model = useModel(`caja-${size}-${color}`);
+  const model = useModel(`caja-${size}-kraft-alegria`);
+  const seal = useRef<THREE.Group>(null);
+  const labels = useTexture(STICKERS.map((s) => asset(`/img/alegria-${s.id}.webp`)), (textures) => {
+    for (const texture of textures) texture.colorSpace = THREE.SRGBColorSpace;
+  });
+  const sticker = stickerColor(color);
+  // Dimensions in mm. The 4-pack has a narrower front panel.
+  const width = size === 4 ? 96 : 115;
+  const height = width * 0.26;
   const progress = useRef(Number(closed));
   const instant = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
 
@@ -30,12 +41,13 @@ export function CardboardBox() {
   }, [model]);
 
   const invalidate = useThree((s) => s.invalidate);
-  useEffect(() => invalidate(), [closed, invalidate]);
+  useEffect(() => invalidate(), [closed, color, invalidate]);
 
   useFrame((_, delta) => {
     const target = Number(closed);
     const t = THREE.MathUtils.damp(progress.current, target, 8, Math.min(delta, 0.05));
     progress.current = instant || Math.abs(t - target) < 0.001 ? target : t;
+    if (seal.current) seal.current.visible = progress.current === 1;
     if (progress.current !== target) invalidate();
     for (const { part, open, start, shut, end } of folds) {
       const amount = progress.current;
@@ -46,11 +58,18 @@ export function CardboardBox() {
 
   // The back of the open lid can cover cake hit areas as the box turns.
   return (
-    <primitive
-      object={model}
-      scale={MODEL_SCALE}
-      dispose={null}
-      onClick={(event: ThreeEvent<MouseEvent>) => event.stopPropagation()}
-    />
+    <group scale={MODEL_SCALE} onClick={(event: ThreeEvent<MouseEvent>) => event.stopPropagation()}>
+      <primitive object={model} dispose={null} />
+      <group ref={seal} scale={0.001} visible={false}>
+        <mesh position={[0, 36.7 - height / 2, 56]}>
+          <planeGeometry args={[width, height]} />
+          <meshStandardMaterial map={labels[STICKERS.indexOf(sticker)]} roughness={0.7} />
+        </mesh>
+        <mesh position={[0, 36.7, 51.3]} rotation-x={-Math.PI / 2}>
+          <planeGeometry args={[width, 9.4]} />
+          <meshStandardMaterial color={sticker.hex} roughness={0.7} />
+        </mesh>
+      </group>
+    </group>
   );
 }

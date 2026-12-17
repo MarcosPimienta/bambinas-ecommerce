@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div className="wrap">
         <div className="footer__cols">
           <div className="footer__col">
-            <Logo className="footer__logo" />
+            <Logo inverse className="footer__logo" />
             <span>Panadería y repostería artesanal</span>
           </div>
           <div className="footer__col">
@@ -22,7 +22,7 @@ export function SiteFooter() {
             <Link href="/">Inicio</Link>
           </div>
         </div>
-        <small>© 2026 Bambinas · Pequeños bocados de felicidad</small>
+        <small>© 2026 Bambinas · Tradición que amasa</small>
       </div>
     </footer>
   );

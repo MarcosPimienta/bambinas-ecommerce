@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Carrito · Bambinas" };
 export default function CartPage() {
   return (
     <main className="wrap page">
-      <h1 className="script">Tu carrito</h1>
+      <h1 className="script">Tu carrito.</h1>
       <CartView />
     </main>
   );

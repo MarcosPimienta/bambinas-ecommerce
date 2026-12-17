@@ -1,10 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BOX_COLORS, BOX_SIZES, FLAVORS, FLAVOR_BY_ID, boxColor, boxLayout, formatPrice } from "@/lib/catalog";
+import { STICKERS, BOX_SIZES, FLAVORS, FLAVOR_BY_ID, stickerColor, boxLayout, formatPrice } from "@/lib/catalog";
 import { useBuilder } from "@/store/builder";
 import { OvenFire } from "./OvenFire";
 import { useCart } from "@/store/cart";
@@ -15,7 +16,7 @@ const BoxScene = dynamic(() => import("./BoxScene"), {
 });
 
 export function BoxBuilder() {
-  const { size, color, slots, closed, focused, setSize, setColor, add, removeOne, fillMixed, clear, setClosed, reset } =
+  const { size, color, slots, closed, focused, setSize, setSticker, add, removeOne, fillMixed, clear, setClosed, reset } =
     useBuilder();
   const workshop = useRef<HTMLDivElement>(null);
   const addBox = useCart((s) => s.addBox);
@@ -40,7 +41,7 @@ export function BoxBuilder() {
 
   return (
     <div className="builder">
-      <div className="stage" role="group" aria-label={`Vista 3D de tu caja x${size} ${boxColor(color).name} con ${used} torticas`}>
+      <div className="stage" role="group" aria-label={`Vista 3D de tu caja kraft x${size} con sticker ${stickerColor(color).name} con ${used} torticas`}>
         <div ref={workshop} className="stage__workshop" aria-hidden="true"><OvenFire /></div>
         <BoxScene workshop={workshop} />
         <div className="stage__hint">
@@ -61,15 +62,18 @@ export function BoxBuilder() {
         </div>
 
         <div>
-          <h3>Color de la caja</h3>
-          <div className="row">
-            {BOX_COLORS.map((c) => (
-              <button key={c.id} className="pill" aria-pressed={color === c.id} onClick={() => setColor(c.id)}>
-                <span className="sw" style={{ background: c.hex, marginRight: 8, verticalAlign: -4 }} />
+          <h3>Color del sticker</h3>
+          <div className="stickers">
+            {STICKERS.map((c) => (
+              <button key={c.id} className="sticker" aria-pressed={color === c.id} onClick={() => setSticker(c.id)}>
+                <Image src={asset(`/img/alegria-${c.id}.webp`)} width={165} height={51} alt="" />
                 {c.name}
               </button>
             ))}
           </div>
+          <button className="ghost seal-toggle" onClick={() => setClosed(!closed)}>
+            {closed ? "Abrir caja" : "Cerrar caja"}
+          </button>
         </div>
 
         <div>
@@ -122,14 +126,14 @@ export function BoxBuilder() {
         <div className="tools">
 
           <button className="ghost" disabled={!used} onClick={clear}>Vaciar</button>
-          <button className="ghost" onClick={() => setClosed(!closed)}>{closed ? "Abrir caja" : "Cerrar caja"}</button>
+
         </div>
 
         <div>
           <h3>Tu caja</h3>
           <ul className="list">
             <li>
-              <span>Caja x{size} · {boxColor(color).name}</span>
+              <span>Kraft x{size} · Sticker {stickerColor(color).name}</span>
               <span>{formatPrice(boxLayout(size).price)}</span>
             </li>
             {counts.length === 0 && (

@@ -94,30 +94,32 @@ interface Entry {
   leaving: boolean;
 }
 
-let uid = 0;
-
 /** Turns the builder's slots into torticas, animating each one in and out. */
 export function Torticas() {
   const size = useBuilder((s) => s.size);
   const slots = useBuilder((s) => s.slots);
   const removeAt = useBuilder((s) => s.removeAt);
   const [entries, setEntries] = useState<Entry[]>([]);
+  const revision = useRef(0);
   const prev = useRef<{ size: number; slots: Slot[] }>({ size: 0, slots: [] });
 
   useEffect(() => {
+    // Keep keys across Fast Refresh and distinguish replacements still animating out.
+    // Capture once so React can replay the state updater without changing keys.
+    const generation = ++revision.current;
     const before = prev.current;
     prev.current = { size, slots };
     setEntries((cur) => {
       if (before.size !== size) {
         // New box: drop everything again, staggered.
-        return slots.flatMap((fl, i) => (fl ? [{ key: `t${uid++}`, slot: i, flavor: fl, delay: i * 70, leaving: false }] : []));
+        return slots.flatMap((fl, i) => (fl ? [{ key: `${generation}:${i}`, slot: i, flavor: fl, delay: i * 70, leaving: false }] : []));
       }
       let next = cur;
       let batch = 0;
       slots.forEach((fl, i) => {
         if (before.slots[i] === fl) return;
         next = next.map((e) => (e.slot === i && !e.leaving ? { ...e, leaving: true } : e));
-        if (fl) next = [...next, { key: `t${uid++}`, slot: i, flavor: fl, delay: batch++ * 90, leaving: false }];
+        if (fl) next = [...next, { key: `${generation}:${i}`, slot: i, flavor: fl, delay: batch++ * 90, leaving: false }];
       });
       return next;
     });

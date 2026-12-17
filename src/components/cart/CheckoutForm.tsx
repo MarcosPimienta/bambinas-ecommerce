@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { boxColor } from "@/lib/catalog";
+import { stickerColor } from "@/lib/catalog";
 import { cartCount, useCart, type CartBox } from "@/store/cart";
 import { useCartHydrated } from "@/store/useCartHydrated";
 import { BoxThumb, describeFlavors } from "./BoxThumb";
@@ -47,7 +47,7 @@ function OrderLines({ items }: { items: CartBox[] }) {
           <span style={{ display: "flex", gap: 12, alignItems: "center" }}>
             <BoxThumb size={it.size} color={it.color} flavors={it.flavors} />
             <span>
-              {it.qty} × Caja x{it.size} · {boxColor(it.color).name}
+              {it.qty} × Caja kraft x{it.size} · Sticker {stickerColor(it.color).name}
               <br />
               <small className="muted">{describeFlavors(it.flavors)}</small>
             </span>

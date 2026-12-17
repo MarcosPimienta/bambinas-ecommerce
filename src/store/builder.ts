@@ -1,19 +1,19 @@
 "use client";
 
 import { create } from "zustand";
-import { FLAVORS, type BoxColor, type BoxSize, type FlavorId } from "@/lib/catalog";
+import { FLAVORS, type StickerColor, type BoxSize, type FlavorId } from "@/lib/catalog";
 
 export type Slot = FlavorId | null;
 
 interface BuilderState {
   size: BoxSize;
-  color: BoxColor;
+  color: StickerColor;
   slots: Slot[];
   closed: boolean;
   /** Flavor shown in the description note. */
   focused: FlavorId | null;
   setSize: (size: BoxSize) => void;
-  setColor: (color: BoxColor) => void;
+  setSticker: (color: StickerColor) => void;
   add: (id: FlavorId) => void;
   removeAt: (index: number) => void;
   removeOne: (id: FlavorId) => void;
@@ -27,7 +27,7 @@ const empty = (n: number): Slot[] => Array.from({ length: n }, () => null);
 
 export const useBuilder = create<BuilderState>((set, get) => ({
   size: 6,
-  color: "kraft",
+  color: "rosa",
   slots: empty(6),
   closed: false,
   focused: null,
@@ -35,7 +35,7 @@ export const useBuilder = create<BuilderState>((set, get) => ({
     const kept = get().slots.filter(Boolean).slice(0, size);
     set({ size, slots: empty(size).map((_, i) => kept[i] ?? null) });
   },
-  setColor: (color) => set({ color }),
+  setSticker: (color) => set({ color, closed: true }),
   add: (id) => {
     const slots = [...get().slots];
     const i = slots.indexOf(null);

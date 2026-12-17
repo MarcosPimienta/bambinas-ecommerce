@@ -7,7 +7,8 @@ import { asset } from "@/lib/asset";
 export const MODEL_SCALE = 1 / 0.054;
 
 export function useModel(name: string) {
-  const { scene } = useGLTF(asset(`/img/3D-models/web/${name}.glb`), false);
+  const version = name.startsWith("caja-") ? "?marca=kraft2" : name === "papel" ? "?marca=v2.2" : "";
+  const { scene } = useGLTF(asset(`/img/3D-models/web/${name}.glb${version}`), false);
   return useMemo(() => {
     // Each slot owns its transforms. Keep the loader's geometry and textures shared.
     const model = scene.clone();

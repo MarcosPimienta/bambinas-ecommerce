@@ -1,16 +1,17 @@
-import { LOGO_PATHS, LOGO_VIEWBOX } from "@/lib/logo";
+import Image from "next/image";
+import { asset } from "@/lib/asset";
 
-export function Logo({ className, title = "Bambinas" }: { className?: string; title?: string }) {
+export function Logo({ className, inverse = false }: { className?: string; inverse?: boolean }) {
+  const ink = inverse ? "crema-masa" : "verde-bosque";
   return (
-    <svg
+    <Image
       className={className}
-      viewBox={`0 0 ${LOGO_VIEWBOX.w} ${LOGO_VIEWBOX.h}`}
-      role="img"
-      aria-label={title}
-    >
-      {LOGO_PATHS.map((d, i) => (
-        <path key={i} d={d} fill="currentColor" />
-      ))}
-    </svg>
+      src={asset(`/img/marca-v2/bambinas2-logo-principal-${ink}.svg`)}
+      alt="Bambinas. Tradición que amasa"
+      width={258}
+      height={45}
+      loading={inverse ? "lazy" : "eager"}
+      unoptimized
+    />
   );
 }

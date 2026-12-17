@@ -4,7 +4,7 @@ import { asset } from "@/lib/asset";
 import { BoxBuilder } from "@/components/builder/BoxBuilder";
 
 const STEPS = [
-  ["Elige la caja", "Hay espacio para 4, 6 u 8 torticas. Escoge el empaque kraft o verde oliva."],
+  ["Elige la caja", "Hay espacio para 4, 6 u 8 torticas. Elige entre cuatro colores de sticker para cerrar tu caja kraft."],
   ["Combina los sabores", "Repite tus favoritos o elige «Caja surtida» para llenar los espacios libres."],
   ["Elige la entrega", "Agrega la caja al carrito y elige entre recibirla a domicilio o recogerla en tienda."],
 ];
@@ -14,13 +14,10 @@ export default function Home() {
     <main id="inicio">
       <header className="hero">
         <div className="hero__copy">
-          <p className="eyebrow">
-            <Image src={asset("/img/espiga-oscuro.svg")} alt="" width={9} height={34} />
-            Repostería artesanal
-          </p>
-          <h1>Alegría en <span className="script">cada bocado</span></h1>
+          <p className="eyebrow">Torticas artesanales</p>
+          <h1>Tradición<br />que<br />amasa.</h1>
           <p className="hero__lead">
-            Elige entre nueve sabores y arma tu caja de 4, 6 u 8 torticas para compartir o regalar.
+            Arma tu cajita Alegría con 4, 6 u 8 torticas. Tenemos nueve sabores para compartir o regalar.
           </p>
           <div className="hero__actions">
             <a className="btn btn--fill" href="#arma">Arma tu caja
@@ -28,7 +25,6 @@ export default function Home() {
             </a>
             <a className="text-link" href="#como-pedir">Cómo pedir</a>
           </div>
-          <Image className="branch" src={asset("/img/rama-kraft.svg")} alt="" width={240} height={236} />
         </div>
         <HeroGallery />
       </header>
@@ -39,14 +35,14 @@ export default function Home() {
 
       <section id="arma" className="arma">
         <div className="wrap head">
-          <h2>Arma tu caja</h2>
-          <p>Elige la caja y toca cada sabor para agregarlo. Puedes repetir tus favoritos.</p>
+          <h2>Arma tu caja.</h2>
+          <p>Elige el tamaño de tu caja kraft, el color del sticker y tus sabores favoritos.</p>
         </div>
         <BoxBuilder />
       </section>
 
       <section id="como-pedir" className="block wrap">
-        <div className="head"><h2>Cómo pedir</h2></div>
+        <div className="head"><h2>Cómo pedir.</h2></div>
         <ol className="steps">
           {STEPS.map(([title, text], i) => (
             <li key={title}>
@@ -60,10 +56,17 @@ export default function Home() {
       </section>
 
       <section id="nosotros" className="band">
-        <div className="wrap">
-          <h2 className="script">Dulces momentos, mayor alegría</h2>
-          <p>En Bambinas horneamos las torticas a mano. Nos gusta la idea de abrir una caja en la mesa, partir una tortica por la mitad y probar la que eligió alguien más.</p>
+        <div className="wrap story">
+          <div className="labels" aria-hidden="true">
+            {["rosa", "miel", "mandarina", "verde"].map((color) => (
+              <Image key={color} src={asset(`/img/alegria-${color}.webp`)} width={690} height={228} alt="" />
+            ))}
+          </div>
+          <div>
+          <h2 className="script">Dulces momentos,<br />mayor alegría.</h2>
+          <p>Bambinas nació en la cocina de casa. Seguimos horneando las torticas a mano. Nos gusta la idea de abrir una caja en la mesa, partir una tortica por la mitad y probar la que eligió alguien más.</p>
           <a className="text-link" href="#arma">Arma tu caja</a>
+          </div>
         </div>
       </section>
     </main>
