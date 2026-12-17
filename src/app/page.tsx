@@ -59,7 +59,7 @@ export default function Home() {
         <div className="wrap story">
           <div className="labels" aria-hidden="true">
             {["rosa", "miel", "mandarina", "verde"].map((color) => (
-              <Image key={color} src={asset(`/img/alegria-${color}.webp`)} width={690} height={228} alt="" />
+              <Image key={color} src={asset(`/img/sello-${color}.webp`)} width={512} height={512} alt="" />
             ))}
           </div>
           <div>

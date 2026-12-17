@@ -5,8 +5,8 @@ import { useRef, useState } from "react";
 import { asset } from "@/lib/asset";
 
 const photos = [
-  { label: "Compartir", file: "compartir", alt: "Dos personas comparten torticas de pistacho y Red Velvet con café." },
-  { label: "Regalar", file: "regalo", alt: "Caja kraft Bambinas con sticker rosa y dos torticas en papel estampado." },
+  { label: "Compartir", file: "compartir-kraft", alt: "Dos personas comparten torticas de pistacho y Red Velvet con café." },
+  { label: "Regalar", file: "regalo-redondo", alt: "Caja kraft Bambinas con sticker redondo rosa y dos torticas en papel estampado." },
 ];
 
 export function HeroGallery() {
@@ -27,7 +27,7 @@ export function HeroGallery() {
       }}
     >
       {photos.map(({ file, alt }, index) => (
-        <Image key={file} src={asset(`/img/${file}-kraft.webp`)} fill
+        <Image key={file} src={asset(`/img/${file}.webp`)} fill
           priority={index === 0} sizes="(max-width: 760px) 100vw, 53vw"
           alt={alt} aria-hidden={selected !== index} />
       ))}

@@ -66,7 +66,7 @@ export function BoxBuilder() {
           <div className="stickers">
             {STICKERS.map((c) => (
               <button key={c.id} className="sticker" aria-pressed={color === c.id} onClick={() => setSticker(c.id)}>
-                <Image src={asset(`/img/alegria-${c.id}.webp`)} width={165} height={51} alt="" />
+                <Image src={asset(`/img/sello-${c.id}.webp`)} width={112} height={112} alt="" />
                 {c.name}
               </button>
             ))}

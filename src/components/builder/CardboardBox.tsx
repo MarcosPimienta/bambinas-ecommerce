@@ -15,13 +15,20 @@ export function CardboardBox() {
   const closed = useBuilder((s) => s.closed);
   const model = useModel(`caja-${size}-kraft-alegria`);
   const seal = useRef<THREE.Group>(null);
-  const labels = useTexture(STICKERS.map((s) => asset(`/img/alegria-${s.id}.webp`)), (textures) => {
+  const labels = useTexture(STICKERS.map((s) => asset(`/img/sello-${s.id}.webp`)), (textures) => {
     for (const texture of textures) texture.colorSpace = THREE.SRGBColorSpace;
   });
   const sticker = stickerColor(color);
-  // Dimensions in mm. The 4-pack has a narrower front panel.
-  const width = size === 4 ? 96 : 115;
-  const height = width * 0.26;
+  // Fold the top third of a 48 mm circular label over the lid.
+  const sealGeometry = useMemo(() => {
+    const sheet = new THREE.PlaneGeometry(48, 48, 1, 3);
+    const vertices = sheet.getAttribute("position");
+    for (let i = 0; i < vertices.count; i++) {
+      const y = vertices.getY(i) - 8;
+      vertices.setXYZ(i, vertices.getX(i), Math.min(y, 0), -Math.max(y, 0));
+    }
+    return sheet;
+  }, []);
   const progress = useRef(Number(closed));
   const instant = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
 
@@ -61,13 +68,13 @@ export function CardboardBox() {
     <group scale={MODEL_SCALE} onClick={(event: ThreeEvent<MouseEvent>) => event.stopPropagation()}>
       <primitive object={model} dispose={null} />
       <group ref={seal} scale={0.001} visible={false}>
-        <mesh position={[0, 36.7 - height / 2, 56]}>
-          <planeGeometry args={[width, height]} />
-          <meshStandardMaterial map={labels[STICKERS.indexOf(sticker)]} roughness={0.7} />
-        </mesh>
-        <mesh position={[0, 36.7, 51.3]} rotation-x={-Math.PI / 2}>
-          <planeGeometry args={[width, 9.4]} />
-          <meshStandardMaterial color={sticker.hex} roughness={0.7} />
+        <mesh position={[0, 36.7, 56]} geometry={sealGeometry}>
+          <meshStandardMaterial
+            map={labels[STICKERS.indexOf(sticker)]}
+            alphaTest={0.5}
+            flatShading
+            roughness={0.7}
+          />
         </mesh>
       </group>
     </group>
