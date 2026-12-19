@@ -1,5 +1,5 @@
 {
-  "name": "bambinas-ecommerce",
+  "name": "bambinas",
   "env": {
     "production": {},
     "preview": {}
@@ -12,7 +12,7 @@
   // Backend config (disabled for this --type; enable with `aws amplifygen3 local init --type fullstack`):
   // "backend": {
   //   "auth": {
-  //     "appName": "bambinas-ecommerce",
+  //     "appName": "bambinas",
   //     "emailAndPassword": {
   //       "enabled": true
   //     }
