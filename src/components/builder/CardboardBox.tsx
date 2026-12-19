@@ -3,6 +3,7 @@
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { useSurfaces } from "./surfaces";
 import { useTexture } from "@react-three/drei";
 import { asset } from "@/lib/asset";
 import { STICKERS, stickerColor } from "@/lib/catalog";
@@ -14,6 +15,7 @@ export function CardboardBox() {
   const color = useBuilder((s) => s.color);
   const closed = useBuilder((s) => s.closed);
   const model = useModel(`caja-${size}-kraft-alegria`);
+  const [grain, finish] = useSurfaces();
   const seal = useRef<THREE.Group>(null);
   const labels = useTexture(STICKERS.map((s) => asset(`/img/sello-${s.id}.webp`)), (textures) => {
     for (const texture of textures) texture.colorSpace = THREE.SRGBColorSpace;
@@ -27,6 +29,7 @@ export function CardboardBox() {
       const y = vertices.getY(i) - 8;
       vertices.setXYZ(i, vertices.getX(i), Math.min(y, 0), -Math.max(y, 0));
     }
+    sheet.setAttribute("uv1", sheet.getAttribute("uv"));
     return sheet;
   }, []);
   const progress = useRef(Number(closed));
@@ -68,12 +71,15 @@ export function CardboardBox() {
     <group scale={MODEL_SCALE} onClick={(event: ThreeEvent<MouseEvent>) => event.stopPropagation()}>
       <primitive object={model} dispose={null} />
       <group ref={seal} scale={0.001} visible={false}>
-        <mesh position={[0, 36.7, 56]} geometry={sealGeometry}>
+        <mesh receiveShadow position={[0, 36.7, 56]} geometry={sealGeometry}>
           <meshStandardMaterial
             map={labels[STICKERS.indexOf(sticker)]}
             alphaTest={0.5}
             flatShading
-            roughness={0.7}
+            normalMap={grain}
+            normalScale={[0.12, 0.12]}
+            roughnessMap={finish}
+            roughness={0.43}
           />
         </mesh>
       </group>

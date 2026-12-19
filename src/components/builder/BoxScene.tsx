@@ -1,5 +1,7 @@
 "use client";
 
+import { Environment } from "@react-three/drei";
+import { asset } from "@/lib/asset";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { type RefObject, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import * as THREE from "three";
@@ -69,24 +71,28 @@ function Lights() {
   useEffect(() => {
     const cam = light.current?.shadow.camera;
     if (!cam) return;
-    Object.assign(cam, { left: -6, right: 6, top: 6, bottom: -6 });
+    Object.assign(cam, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 18 });
     cam.updateProjectionMatrix();
   }, []);
   return (
     <>
-      <hemisphereLight args={["#fff5eb", "#ba8a62", 1.42]} />
+      <Suspense fallback={null}>
+        <Environment files={asset("/img/surfaces/workshop.hdr")} environmentIntensity={0.49} />
+      </Suspense>
+      <hemisphereLight args={["#fff5eb", "#ba8a62", 0.53]} />
       <directionalLight
         ref={light}
         position={[6, 8, 1]}
-        intensity={2.65}
+        intensity={2.1}
         color="#FFF1DC"
         castShadow
         shadow-mapSize={[2048, 2048]}
-        shadow-bias={-0.0005}
-        shadow-radius={9}
+        shadow-bias={-0.00018}
+        shadow-normalBias={0.004}
+        shadow-radius={3}
       />
-      <directionalLight position={[-5, 3, -4]} intensity={1.1} color="#ff9954" />
-      <directionalLight position={[-1, 3, 6]} intensity={0.65} color="#ffeedb" />
+      <directionalLight position={[-5, 3, -4]} intensity={0.78} color="#ff9954" />
+      <directionalLight position={[-1, 3, 6]} intensity={0.42} color="#ffeedb" />
     </>
   );
 }
