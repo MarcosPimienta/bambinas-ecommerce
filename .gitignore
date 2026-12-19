@@ -43,3 +43,8 @@ next-env.d.ts
 # 3D model sources (too large for git/Pages); only the optimized web/ exports ship
 /public/img/3D-models/*
 !/public/img/3D-models/web/
+
+# Amplify local state and secrets
+/.amplify/
+/.secrets/
+/amplify.local.json

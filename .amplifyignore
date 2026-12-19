@@ -1,0 +1,14 @@
+# Keep only the optimized web assets. Original Blender and GLB sources are large.
+public/img/3D-models/*
+!public/img/3D-models/web/
+!public/img/3D-models/web/**
+.git/
+.github/
+.next/
+out/
+node_modules/
+.env*
+.secrets/
+amplify.local.json
+*.pem
+*.key
