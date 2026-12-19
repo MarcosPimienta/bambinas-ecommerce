@@ -1,3 +1,4 @@
+import { StoreFrame } from "@/components/StoreFrame";
 import type { Metadata } from "next";
 import { Archivo_Black } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -20,9 +21,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es" className={display.variable}>
       <body>
-        <SiteHeader />
-        {children}
-        <SiteFooter />
+        <StoreFrame header={<SiteHeader />} footer={<SiteFooter />}>
+          {children}
+        </StoreFrame>
       </body>
     </html>
   );
