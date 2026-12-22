@@ -26,10 +26,10 @@ export function BoxBuilder() {
   type Mode = "box" | "bread";
   // Inspecting a cart item changes the panel without replacing the draft on the table.
   const [draftMode, setDraftMode] = useState<Mode>("box");
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(true);
   const preview = editing || !count || (draftMode === "box" && slots.some(Boolean)) ? draftMode : null;
   const [draftBread, setDraftBread] = useState<BreadId>("brioche");
-  const [focus, setFocus] = useState<string | null>(null);
+  const [focus, setFocus] = useState<string | null>("preview");
   const [inspected, setInspected] = useState<CartItem | null>(null);
   const product = inspected ?? (!preview && count === 1 ? items[0] : null);
   const mode = product ? ("bread" in product ? "bread" : "box") : draftMode;
