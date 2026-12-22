@@ -13,6 +13,7 @@ export function SiteFooter() {
           <div className="footer__col">
             <h2>Tienda</h2>
             <Link href="/#arma">Arma tu caja</Link>
+            <Link href="/#panaderia">Panadería</Link>
             <Link href="/#como-pedir">Cómo pedir</Link>
             <Link href="/carrito">Carrito</Link>
           </div>

@@ -4,9 +4,9 @@ import { asset } from "@/lib/asset";
 import { BoxBuilder } from "@/components/builder/BoxBuilder";
 
 const STEPS = [
-  ["Elige la caja", "Hay espacio para 4, 6 u 8 torticas. Elige entre cuatro colores de sticker para cerrar tu caja kraft."],
-  ["Combina los sabores", "Repite tus favoritos o elige «Caja surtida» para llenar los espacios libres."],
-  ["Elige la entrega", "Agrega la caja al carrito y elige entre recibirla a domicilio o recogerla en tienda."],
+  ["Elige tu antojo", "Pide un pan entero, una caja de 4, 6 u 8 torticas o combina los dos."],
+  ["Arma tu pedido", "Agrega tus panes al carrito. Si llevas una caja, combina tus sabores favoritos."],
+  ["Elige la entrega", "Elige una fecha y decide si prefieres recibir tu pedido a domicilio o recogerlo en tienda."],
 ];
 
 export default function Home() {
@@ -35,10 +35,10 @@ export default function Home() {
 
       <section id="arma" className="arma">
         <div className="wrap head">
-          <h2>Arma tu caja.</h2>
-          <p>Elige el tamaño de tu caja kraft, el color del sticker y tus sabores favoritos.</p>
+          <h2>Arma tu pedido.</h2>
+          <p>Combina torticas y panes artesanales. Cada producto que agregues al carrito quedará en la mesa.</p>
         </div>
-        <BoxBuilder />
+        <div id="panaderia"><BoxBuilder /></div>
       </section>
 
       <section id="como-pedir" className="block wrap">
@@ -58,9 +58,7 @@ export default function Home() {
       <section id="nosotros" className="band">
         <div className="wrap story">
           <div className="labels" aria-hidden="true">
-            {["rosa", "miel", "mandarina", "verde"].map((color) => (
-              <Image key={color} src={asset(`/img/sello-${color}.webp`)} width={512} height={512} alt="" />
-            ))}
+            <Image src={asset("/img/sello-verde.webp")} width={512} height={512} alt="" />
           </div>
           <div>
           <h2 className="script">Dulces momentos,<br />mayor alegría.</h2>

@@ -1,26 +1,29 @@
 "use client";
 
-import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useSurfaces } from "./surfaces";
 import { useTexture } from "@react-three/drei";
 import { asset } from "@/lib/asset";
-import { STICKERS, stickerColor } from "@/lib/catalog";
 import { useBuilder } from "@/store/builder";
 import { MODEL_SCALE, useModel } from "./models";
 
+import type { CartBox } from "@/store/cart";
+
 export function CardboardBox() {
   const size = useBuilder((s) => s.size);
-  const color = useBuilder((s) => s.color);
   const closed = useBuilder((s) => s.closed);
+  return <BoxModel size={size} closed={closed} />;
+}
+
+export function BoxModel({size, closed}: Pick<CartBox, "size"> & {closed: boolean}) {
   const model = useModel(`caja-${size}-kraft-alegria`);
   const [grain, finish] = useSurfaces();
   const seal = useRef<THREE.Group>(null);
-  const labels = useTexture(STICKERS.map((s) => asset(`/img/sello-${s.id}.webp`)), (textures) => {
-    for (const texture of textures) texture.colorSpace = THREE.SRGBColorSpace;
+  const label = useTexture(asset("/img/sello-verde.webp"), (texture) => {
+    texture.colorSpace = THREE.SRGBColorSpace;
   });
-  const sticker = stickerColor(color);
   // Fold the top third of a 48 mm circular label over the lid.
   const sealGeometry = useMemo(() => {
     const sheet = new THREE.PlaneGeometry(48, 48, 1, 3);
@@ -51,7 +54,7 @@ export function CardboardBox() {
   }, [model]);
 
   const invalidate = useThree((s) => s.invalidate);
-  useEffect(() => invalidate(), [closed, color, invalidate]);
+  useEffect(() => invalidate(), [closed, invalidate]);
 
   useFrame((_, delta) => {
     const target = Number(closed);
@@ -68,12 +71,12 @@ export function CardboardBox() {
 
   // The back of the open lid can cover cake hit areas as the box turns.
   return (
-    <group scale={MODEL_SCALE} onClick={(event: ThreeEvent<MouseEvent>) => event.stopPropagation()}>
+    <group scale={MODEL_SCALE}>
       <primitive object={model} dispose={null} />
       <group ref={seal} scale={0.001} visible={false}>
         <mesh receiveShadow position={[0, 36.7, 56]} geometry={sealGeometry}>
           <meshStandardMaterial
-            map={labels[STICKERS.indexOf(sticker)]}
+            map={label}
             alphaTest={0.5}
             flatShading
             normalMap={grain}

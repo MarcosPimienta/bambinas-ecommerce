@@ -38,6 +38,7 @@ export function SiteHeader() {
           </Link>
           <div id="nav-links" className="nav__links" data-open={open}>
             <Link href="/#arma">Arma tu caja</Link>
+            <Link href="/#panaderia">Panadería</Link>
             <Link href="/#como-pedir">Cómo pedir</Link>
             <Link href="/#nosotros">Nosotros</Link>
           </div>

@@ -95,7 +95,7 @@ interface Entry {
 }
 
 /** Turns the builder's slots into torticas, animating each one in and out. */
-export function Torticas() {
+export function Torticas({ editable = true }: { editable?: boolean }) {
   const size = useBuilder((s) => s.size);
   const slots = useBuilder((s) => s.slots);
   const removeAt = useBuilder((s) => s.removeAt);
@@ -142,7 +142,7 @@ export function Torticas() {
             delay={e.delay}
             leaving={e.leaving}
             onGone={() => setEntries((cur) => cur.filter((x) => x.key !== e.key))}
-            onPick={() => removeAt(e.slot)}
+            onPick={editable ? () => removeAt(e.slot) : undefined}
           />
         </Suspense>
       ))}

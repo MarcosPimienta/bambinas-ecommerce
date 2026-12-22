@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { stickerColor } from "@/lib/catalog";
-import { cartCount, useCart, type CartBox } from "@/store/cart";
+import { cartCount, useCart, type CartItem } from "@/store/cart";
 import { useCartHydrated } from "@/store/useCartHydrated";
-import { BoxThumb, describeFlavors } from "./BoxThumb";
+import { ItemThumb, itemTitle, itemDetail } from "./Item";
 
 type Delivery = "domicilio" | "recogida";
 type Errors = Partial<Record<"name" | "phone" | "email" | "address" | "date", string>>;
@@ -39,17 +38,17 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
   );
 }
 
-function OrderLines({ items }: { items: CartBox[] }) {
+function OrderLines({ items }: { items: CartItem[] }) {
   return (
     <>
       {items.map((it) => (
         <div key={it.id} style={{ alignItems: "center" }}>
           <span style={{ display: "flex", gap: 12, alignItems: "center" }}>
-            <BoxThumb size={it.size} color={it.color} flavors={it.flavors} />
+            <ItemThumb item={it} />
             <span>
-              {it.qty} × Caja kraft x{it.size} · Sticker {stickerColor(it.color).name}
+              {it.qty} × {itemTitle(it)}
               <br />
-              <small className="muted">{describeFlavors(it.flavors)}</small>
+              <small className="muted">{itemDetail(it)}</small>
             </span>
           </span>
         </div>
@@ -63,7 +62,7 @@ export function CheckoutForm() {
   const { items, clear } = useCart();
   const [delivery, setDelivery] = useState<Delivery>("domicilio");
   const [errors, setErrors] = useState<Errors>({});
-  const [done, setDone] = useState<{ code: string; name: string; items: CartBox[]; delivery: Delivery; date: string } | null>(null);
+  const [done, setDone] = useState<{ code: string; name: string; items: CartItem[]; delivery: Delivery; date: string } | null>(null);
 
   if (!hydrated) return <p className="muted">Cargando…</p>;
 
@@ -85,8 +84,8 @@ export function CheckoutForm() {
   if (items.length === 0)
     return (
       <div className="card empty">
-        <p className="muted">No hay cajas en tu carrito.</p>
-        <Link className="btn btn--fill" href="/#arma">Arma tu caja</Link>
+        <p className="muted">Tu carrito está vacío.</p>
+        <Link className="btn btn--fill" href="/#arma">Arma tu caja</Link> <Link className="btn" href="/#panaderia">Ver panes</Link>
       </div>
     );
 
@@ -166,7 +165,7 @@ export function CheckoutForm() {
       </form>
 
       <aside className="card summary" aria-label="Tu pedido">
-        <h2 style={{ fontSize: 16, fontWeight: 600 }}>Tu pedido ({cartCount(items)} cajas)</h2>
+        <h2 style={{ fontSize: 16, fontWeight: 600 }}>Tu pedido ({cartCount(items)})</h2>
         <OrderLines items={items} />
         <div className="total"><span>Total</span><span>Por definir</span></div>
         <Link href="/carrito">Editar carrito</Link>

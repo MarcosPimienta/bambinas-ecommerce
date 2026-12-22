@@ -14,7 +14,7 @@ const display = Archivo_Black({
 export const metadata: Metadata = {
   title: "BAMBINAS. · Tradición que amasa",
   description:
-    "Torticas artesanales en nueve sabores, en cajas de 4, 6 u 8. Arma tu caja en 3D y combina tus sabores favoritos.",
+    "Torticas artesanales en nueve sabores, en cajas de 4, 6 u 8. Arma tu caja en 3D y descubre nuestros panes de brioche y masa madre.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
