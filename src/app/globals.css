@@ -313,9 +313,9 @@ button { cursor: pointer; }
 .order-tabs button { flex: 1; border: 0; background: transparent; color: var(--green); font-weight: 600; font-size: 14px; min-height: 44px; border-radius: 22px; padding: 0 3px; }
 .order-tabs button[aria-pressed=true] { background: var(--green); color: var(--bg); }
 .loaves { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.loaves button { background: transparent; border: 1px solid var(--line); border-radius: 14px; padding: 8px; color: var(--green); font-weight: 600; }
+.loaves button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-wrap: balance; font-size: 14px; background: transparent; border: 1px solid var(--line); border-radius: 14px; padding: 8px; color: var(--green); font-weight: 600; }
 .loaves button[aria-pressed=true] { background: #f9b71222; border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
-.loaves img { display: block; width: 100%; max-width: 154px; height: auto; margin: auto; }
+.loaves img { display: block; width: 100%; max-width: 116px; height: auto; margin: 0 auto; }
 .order-total { border-top: 1px solid var(--line); padding-top: 12px; font-weight: 600; }
 @media (min-width: 761px) and (max-width: 1050px) {
   .nav__links { font-size: 12px; gap: 14px; }
@@ -323,7 +323,7 @@ button { cursor: pointer; }
 @media (max-width: 420px) {
   .order-tabs button { font-size: 12px; }
   .panel { padding: 12px; }
-  .loaves img { max-width: 104px; }
+  .loaves img { max-width: 88px; }
 }
 
 .stage { container-type: inline-size; }

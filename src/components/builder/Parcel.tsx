@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { breadAsset, type BreadId } from "@/lib/breads";
 import { LOGO_PATHS, LOGO_VIEWBOX } from "@/lib/logo";
+import { SlicedLoaf } from "./SlicedLoaf";
 import { ContactShadow } from "./ContactShadow";
 import { MODEL_SCALE } from "./models";
 
@@ -11,13 +12,14 @@ const smooth = (v: number) => THREE.MathUtils.smoothstep(v, 0, 1);
 const { sin, cos, abs, PI } = Math;
 const rings = 88, segments = 112;
 const neck = 2.56;
-const center = 1;
+
 const lift = .028;
 const profiles = new WeakMap<THREE.Object3D, Float32Array>();
 
 // Sample supporting planes of the rotated GLB. The film spans shallow dips
 // in the crust, like a taut sheet, while following the shoulders and crown.
-function profile(scene: THREE.Object3D) {
+function profile(scene: THREE.Object3D, round: boolean) {
+  const center = round ? .68 : 1;
   const cached = profiles.get(scene);
   if (cached) return cached;
   const planes = 48;
@@ -31,7 +33,7 @@ function profile(scene: THREE.Object3D) {
       const cy = cos(angle), sz = sin(angle);
       for (let i=0; i<points.count; i++) {
         // The loaf turns 90 degrees around Y in the workshop.
-        const x = points.getZ(i)*MODEL_SCALE;
+        const x = points.getZ(i)*MODEL_SCALE/(round ? .86 : 1);
         const h = (points.getY(i)*MODEL_SCALE+lift-center)*cy - points.getX(i)*MODEL_SCALE*sz;
         for (let m=0; m<slopes.length; m++) {
           const k = d*slopes.length+m;
@@ -61,8 +63,9 @@ function profile(scene: THREE.Object3D) {
 
 // Lay the bag on its long side. The sealed heel is pressed flat, while
 // longitudinal pleats converge at the tie and open out into a loose fan.
-function filmGeometry(scene: THREE.Object3D) {
-  const fit = profile(scene);
+function filmGeometry(scene: THREE.Object3D, round: boolean) {
+  const center = round ? .68 : 1;
+  const fit = profile(scene, round);
   const geo = new THREE.PlaneGeometry(1, 1, segments, rings);
   const pos = geo.getAttribute("position");
   const loose = pos.clone();
@@ -165,8 +168,8 @@ function tieGeometry() {
   return [g,tail];
 }
 
-function Bag({ animate, scene }: { animate: boolean; scene: THREE.Object3D }) {
-  const film = useMemo(() => filmGeometry(scene), [scene]);
+function Bag({ animate, scene, round }: { round: boolean; animate: boolean; scene: THREE.Object3D }) {
+  const film = useMemo(() => filmGeometry(scene, round), [scene, round]);
   const material = useMemo(() => filmMaterial(), []);
   const ties = useMemo(() => tieGeometry(), []);
   const mesh = useRef<THREE.Mesh>(null);
@@ -207,15 +210,21 @@ function Bag({ animate, scene }: { animate: boolean; scene: THREE.Object3D }) {
   );
 }
 
-export function Loaf({ id, packed, animate }: { id: BreadId; packed: boolean; animate: boolean }) {
+export function Loaf({ id, packed, animate, sliced }: {
+  id: BreadId; packed: boolean; animate: boolean; sliced: boolean;
+}) {
   const { scene } = useGLTF(breadAsset(id, "glb"), false);
-  const loaf = useMemo(() => scene.clone(), [scene]);
+  const round = id === "masa-madre";
+  const stretch = sliced ? 1.058 : 1;
   return (
-    <group position-x={packed ? -.5 : 0} rotation-y={packed ? -.08 : .28}>
-      {/* Footprint measured 3 mm above the base, excluding the wider crown. */}
-      <ContactShadow cols={4.13} rows={1.77} rounded />
-      <primitive object={loaf} position-y={packed ? lift : 0} scale={MODEL_SCALE} rotation-y={Math.PI/2} dispose={null} />
-      {packed && <Bag animate={animate} scene={scene} />}
+    <group position-x={packed ? -.5 : 0} rotation-y={packed ? -.08 : .68}>
+      {packed && <ContactShadow cols={(round ? 3.32 : 4.13)*stretch} rows={round ? 3.32 : 1.77} circular={round} rounded />}
+      <group position-y={packed ? lift : 0}>
+        <SlicedLoaf scene={scene} sliced={sliced} packed={packed} round={round} />
+      </group>
+      {packed && <group scale-x={(round ? .86 : 1)*stretch}>
+        <Bag animate={animate} scene={scene} round={round} />
+      </group>}
     </group>
   );
 }

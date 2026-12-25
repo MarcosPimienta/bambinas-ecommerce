@@ -1,7 +1,7 @@
 import * as THREE from "three";
 
 /** The GLB floor is 0.5 mm below the origin. Soften the contact under its footprint. */
-export function ContactShadow({cols, rows, rounded = false}: {cols: number; rows: number; rounded?: boolean}) {
+export function ContactShadow({cols, rows, rounded = false, circular = false}: {cols: number; rows: number; rounded?: boolean; circular?: boolean}) {
   return (
     <group position-y={-0.01} rotation-x={-Math.PI / 2}>
       <mesh raycast={() => null}>
@@ -9,7 +9,7 @@ export function ContactShadow({cols, rows, rounded = false}: {cols: number; rows
         <shaderMaterial
           transparent
           depthWrite={false}
-          uniforms={{ halfSize: { value: new THREE.Vector2(cols / 2, rows / 2) }, radius: { value: rounded ? 0.19 : 0 } }}
+          uniforms={{ halfSize: { value: new THREE.Vector2(cols / 2, rows / 2) }, radius: { value: circular ? Math.min(cols, rows)/2 : rounded ? Math.min(.19, cols/2) : 0 } }}
           vertexShader={`
             varying vec2 point;
             void main() {

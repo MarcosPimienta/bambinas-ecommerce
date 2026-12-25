@@ -9,7 +9,7 @@ export function itemTitle(item: CartItem) {
 }
 
 export function itemDetail(item: CartItem) {
-  return "bread" in item ? "Pan entero · Sin rebanar" : describeFlavors(item.flavors);
+  return "bread" in item ? (item.sliced ? "Pan rebanado" : "Pan entero") : describeFlavors(item.flavors);
 }
 
 export function ItemThumb({ item }: { item: CartItem }) {

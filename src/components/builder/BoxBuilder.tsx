@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BOX_SIZES, FLAVORS, FLAVOR_BY_ID, boxLayout, formatPrice } from "@/lib/catalog";
 import { useBuilder } from "@/store/builder";
 import { OvenFire } from "./OvenFire";
-import { breadAsset, breads, type BreadId } from "@/lib/breads";
+import { breadAsset, breadIds, breadLineId, breads, type BreadId } from "@/lib/breads";
 import { useCartHydrated } from "@/store/useCartHydrated";
 import { type CartItem, cartCount, useCart } from "@/store/cart";
 
@@ -28,11 +28,13 @@ export function BoxBuilder() {
   const [draftMode, setDraftMode] = useState<Mode>("box");
   const [editing, setEditing] = useState(true);
   const preview = editing || !count || (draftMode === "box" && slots.some(Boolean)) ? draftMode : null;
+  const [draftSliced, setDraftSliced] = useState(false);
   const [draftBread, setDraftBread] = useState<BreadId>("brioche");
   const [focus, setFocus] = useState<string | null>("preview");
   const [inspected, setInspected] = useState<CartItem | null>(null);
   const product = inspected ?? (!preview && count === 1 ? items[0] : null);
   const mode = product ? ("bread" in product ? "bread" : "box") : draftMode;
+  const sliced = product && "bread" in product ? !!product.sliced : draftSliced;
   const bread = product && "bread" in product ? product.bread : draftBread;
 
   function focusProduct(key: string | null, item: CartItem | null) {
@@ -125,6 +127,7 @@ export function BoxBuilder() {
       if (inspected?.id === line.id) focusProduct(preview ? "preview" : null, null);
       if (count === 1 && !preview) {
         setDraftBread(line.bread);
+        setDraftSliced(!!line.sliced);
         edit("bread");
       }
     }
@@ -132,11 +135,13 @@ export function BoxBuilder() {
   }
 
   function pack(id: BreadId) {
-    const line = items.find(item => "bread" in item && item.bread === id);
+    const key = breadLineId(id, sliced);
+    const line = items.find(item => item.id === key);
     showTable();
-    setWrapping("bread-" + id + "-" + (line?.qty ?? 0));
+    setWrapping(key + "-" + (line?.qty ?? 0));
     setDraftBread(id);
-    addBread(id);
+    setDraftSliced(sliced);
+    addBread(id, sliced);
     setToast(breads[id].name + " agregado al carrito.");
   }
 
@@ -144,7 +149,7 @@ export function BoxBuilder() {
     <div className="builder" id="pedido">
       <div ref={stage} className="stage" role="group" aria-label={`Mesa 3D · ${count} en el carrito · ${product ? ("bread" in product ? breads[product.bread].name : "Caja x" + product.size) : preview === "box" ? "Caja x" + size : preview === "bread" ? breads[draftBread].name : "Carrito"}`}>
         <div ref={workshop} className="stage__workshop" aria-hidden="true"><OvenFire /></div>
-        <BoxScene workshop={workshop} preview={preview} bread={draftBread} wrapping={wrapping}
+        <BoxScene workshop={workshop} preview={preview} bread={draftBread} sliced={draftSliced} wrapping={wrapping}
           focus={focus} onFocus={focusProduct}
           canRemove={preview === "box" && used > 0 && !closed} />
       </div>
@@ -158,8 +163,8 @@ export function BoxBuilder() {
           <div>
             <h3>Elige tu pan</h3>
             <div className="loaves">
-              {(["brioche","masa-madre"] as const).map(id =>
-                <button key={id} aria-pressed={bread===id} onClick={() => { setDraftBread(id); edit("bread"); }}>
+              {breadIds.map(id =>
+                <button key={id} aria-pressed={bread===id} onClick={() => { setDraftBread(id); select("bread"); }}>
                   <Image src={breadAsset(id,"webp")} width={160} height={125} alt="" />
                   {breads[id].name}
                 </button>)}
@@ -169,15 +174,26 @@ export function BoxBuilder() {
             <h3>{breads[bread].name}</h3>
             <p>{breads[bread].description}</p>
           </div>
+          <div>
+            <h3>¿Cómo lo prefieres?</h3>
+            <div className="row" role="group" aria-label="Presentación del pan">
+              {[false, true].map(cut => (
+                <button key={String(cut)} type="button" className="pill" aria-pressed={sliced === cut}
+                  onClick={() => { setDraftBread(bread); setDraftSliced(cut); select("bread"); }}>
+                  {cut ? "Rebanado" : "Entero"}
+                </button>
+              ))}
+            </div>
+          </div>
           {hydrated && loaves.length > 0 && (
             <div>
               <h3>Panes en tu carrito</h3>
               <ul className="list">
                 {loaves.map(line => (
                   <li key={line.id}>
-                    <span>{breads[line.bread].name} × {line.qty}</span>
+                    <span>{breads[line.bread].name} · {line.sliced ? "Rebanado" : "Entero"} × {line.qty}</span>
                     <button type="button" className="link-btn" onClick={() => removeLoaf(line)}
-                      aria-label={`Quitar un pan de ${breads[line.bread].name} del carrito`}>
+                      aria-label={`Quitar un pan de ${breads[line.bread].name} ${line.sliced ? "rebanado" : "entero"} del carrito`}>
                       Quitar uno
                     </button>
                   </li>
@@ -185,7 +201,7 @@ export function BoxBuilder() {
               </ul>
             </div>
           )}
-          <p className="note">Pan entero, sin rebanar. Lo empacamos en una bolsa transparente con un nudo dorado.</p>
+          <p className="note">Lo empacamos en una bolsa transparente con un nudo dorado.</p>
           <div className="order-total">Precio por definir</div>
           <button className="btn btn--fill" disabled={!hydrated} onClick={() => pack(bread)}>Agregar al carrito</button>
         </> : <>

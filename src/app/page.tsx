@@ -4,7 +4,7 @@ import { asset } from "@/lib/asset";
 import { BoxBuilder } from "@/components/builder/BoxBuilder";
 
 const STEPS = [
-  ["Elige tu antojo", "Pide un pan entero, una caja de 4, 6 u 8 torticas o combina los dos."],
+  ["Elige tu antojo", "Pide pan entero o rebanado, una caja de 4, 6 u 8 torticas o combina los dos."],
   ["Arma tu pedido", "Agrega tus panes al carrito. Si llevas una caja, combina tus sabores favoritos."],
   ["Elige la entrega", "Elige una fecha y decide si prefieres recibir tu pedido a domicilio o recogerlo en tienda."],
 ];

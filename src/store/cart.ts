@@ -1,6 +1,6 @@
 "use client";
 
-import type { BreadId } from "@/lib/breads";
+import { breadLineId, type BreadId } from "@/lib/breads";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { BoxSize, FlavorId } from "@/lib/catalog";
@@ -13,11 +13,11 @@ export interface CartBox {
   qty: number;
 }
 
-export type CartItem = CartBox | { id: string; bread: BreadId; qty: number };
+export type CartItem = CartBox | { id: string; bread: BreadId; sliced?: boolean; qty: number };
 
 interface CartState {
   items: CartItem[];
-  addBread: (bread: BreadId) => void;
+  addBread: (bread: BreadId, sliced: boolean) => void;
   addBox: (box: Omit<CartBox, "id" | "qty">) => void;
   setQty: (id: string, qty: number) => void;
   remove: (id: string) => void;
@@ -28,13 +28,13 @@ export const useCart = create<CartState>()(
   persist(
     (set) => ({
       items: [],
-      addBread: (bread) =>
+      addBread: (bread, sliced) =>
         set(({ items }) => {
-          const id = `bread-${bread}`;
+          const id = breadLineId(bread, sliced);
           return {
             items: items.some((item) => item.id === id)
               ? items.map((item) => item.id === id ? { ...item, qty: item.qty + 1 } : item)
-              : [...items, { id, bread, qty: 1 }],
+              : [...items, { id, bread, sliced, qty: 1 }],
           };
         }),
       addBox: (box) =>

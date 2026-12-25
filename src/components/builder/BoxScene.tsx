@@ -20,7 +20,7 @@ const VIEW = new THREE.Vector3(1.03, 3.18, 5.5).normalize();
 
 const MAX_ZOOM = 3;
 const SHOW_WORKTOP = false;
-type Selection = { preview: "box" | "bread" | null; bread: BreadId; wrapping: string | null };
+type Selection = { preview: "box" | "bread" | null; bread: BreadId; sliced: boolean; wrapping: string | null };
 type WorkshopProps = { workshop: RefObject<HTMLDivElement | null> };
 
 // Crop both layers around the stage center. Moving the camera itself would
@@ -185,7 +185,7 @@ function focusLayout(entries: TableProps["entries"], selected: number) {
   return positions;
 }
 
-function Table({ entries, selected, select, selection: {preview, bread, wrapping}, turn }: TableProps & {
+function Table({ entries, selected, select, selection: {preview, bread, sliced, wrapping}, turn }: TableProps & {
   turn: RefObject<THREE.Group | null>;
 }) {
   const focused = selected >= 0 ? focusLayout(entries, selected) : null;
@@ -193,7 +193,8 @@ function Table({ entries, selected, select, selection: {preview, bread, wrapping
   const rows = Array.from({length: Math.ceil(entries.length / columns)}, (_, i) =>
     entries.slice(i * columns, (i+1)*columns));
   const widths = rows.map(row => row.reduce((w, e) => w + e.width + .35, -.35));
-  const depth = (rows.length-1)*3.25 + 2.4;
+  const rowPitch = entries.some(({item}) => item ? "bread" in item && item.bread === "masa-madre" : preview === "bread" && bread === "masa-madre") ? 4.35 : 3.25;
+  const depth = (rows.length-1)*rowPitch + 2.4;
   const scale = Math.min(1, 6.1 / Math.hypot(Math.max(0,...widths), depth));
   return (
     <group scale={scale}>
@@ -207,14 +208,14 @@ function Table({ entries, selected, select, selection: {preview, bread, wrapping
           const loaf = item ? "bread" in item : preview === "bread";
           return (
             <Product key={key} active={active} turn={turn} pick={() => select(index)}
-              {...(focused?.[index] ?? placement(x, (r - (rows.length - 1) / 2) * 3.25))}>
+              {...(focused?.[index] ?? placement(x, (r - (rows.length - 1) / 2) * rowPitch))}>
               {!loaf && <ContactShadow cols={width-.25} rows={2} />}
               <Suspense fallback={null}>
                 {item ? "bread" in item
-                  ? <Loaf id={item.bread} packed animate={wrapping===key} />
+                  ? <Loaf id={item.bread} sliced={!!item.sliced} packed animate={wrapping===key} />
                   : <BoxModel size={item.size} closed />
                   : preview === "bread"
-                    ? <Loaf key={bread} id={bread} packed={false} animate={false} />
+                    ? <Loaf key={bread} id={bread} sliced={sliced} packed={false} animate={false} />
                     : <><CardboardBox /><Torticas editable={active} /></>}
               </Suspense>
             </Product>
