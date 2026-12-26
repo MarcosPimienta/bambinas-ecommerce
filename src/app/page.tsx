@@ -1,4 +1,4 @@
-import { HeroGallery } from "@/components/HeroGallery";
+import { HeroVideo } from "@/components/HeroVideo";
 import Image from "next/image";
 import { asset } from "@/lib/asset";
 import { BoxBuilder } from "@/components/builder/BoxBuilder";
@@ -26,7 +26,7 @@ export default function Home() {
             <a className="text-link" href="#como-pedir">Cómo pedir</a>
           </div>
         </div>
-        <HeroGallery />
+        <HeroVideo />
       </header>
 
       <div className="perks">
