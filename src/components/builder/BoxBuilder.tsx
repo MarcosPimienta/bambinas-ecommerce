@@ -201,6 +201,9 @@ export function BoxBuilder() {
               </ul>
             </div>
           )}
+          {sliced && bread !== "masa-madre" && (
+            <p className="note">12 rebanadas en total, incluidas las dos tapas.</p>
+          )}
           <p className="note">Lo empacamos en una bolsa transparente con un nudo dorado.</p>
           <div className="order-total">Precio por definir</div>
           <button className="btn btn--fill" disabled={!hydrated} onClick={() => pack(bread)}>Agregar al carrito</button>
